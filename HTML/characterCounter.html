@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character Counter</title>
+    <style>
+      body {
+        background-color: #000;
+      }
+      h1 {
+        text-align: center;
+        color: white;
+      }
+      #textarea {
+        width: 500px;
+        height: 300px;
+        display: block;
+        margin: 0 auto;
+        font-size: 26px;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <h1>Text Counter</h1>
+      <textarea name="text" id="textarea"> </textarea>
+      <span id="counter"></span>
+    </form>
+    <script>
+      const text = document.getElementById("textarea");
+      const count = document.getElementById("counter");
+
+      text.addEventListener("input", (e) => {
+        let totallatter = e.target.value.length;
+        count.innerText = "The Characater : " + totallatter;
+        count.style.color = "white";
+        if (e.target.value.length > 25) {
+          count.style.color = "red  ";
+        }
+      });
+    </script>
+  </body>
+</html>
